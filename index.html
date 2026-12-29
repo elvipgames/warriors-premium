@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070f">
+  <title>Warriors Premium · EL VIP Games</title>
+
+  <style>
+    :root {
+      --bg: #03040a;
+      --bg-panel: #05070f;
+      --bg-blue: #070b16;
+      --gold: #f5c45a;
+      --gold-light: #fff3b0;
+      --gold-mid: #f2a71e;
+      --gold-deep: #b96a06;
+      --silver: #dfe6f5;
+      --text: #eef2ff;
+      --purple-glow: rgba(168, 85, 247, .28);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      color: var(--text);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(70, 90, 180, .28), transparent 45%),
+        radial-gradient(circle at 10% 85%, rgba(120, 60, 200, .14), transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(56, 130, 246, .10), transparent 38%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .poster {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #070b16 0%, #05070f 55%, #03040a 100%);
+      box-shadow: 0 0 80px rgba(0, 0, 0, .85);
+      isolation: isolate;
+    }
+
+    /* ===== 1. PORTADA ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.24 / 1;
+      max-height: 440px;
+      min-height: 270px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 46% 24%, rgba(220, 232, 255, .42) 0, rgba(145, 165, 240, .18) 12%, transparent 28%),
+        radial-gradient(ellipse at 18% 58%, rgba(245, 165, 35, .18), transparent 42%),
+        radial-gradient(ellipse at 82% 58%, rgba(56, 189, 248, .18), transparent 42%),
+        linear-gradient(180deg, #0b1636 0%, #060a16 68%, #05070f 100%);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+      z-index: 1;
+    }
+
+    .hero-fade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(5, 7, 15, .4), transparent 20%, transparent 80%, rgba(5, 7, 15, .4)),
+        linear-gradient(180deg, rgba(5, 7, 15, 0) 42%, rgba(5, 7, 15, .62) 74%, #05070f 100%);
+    }
+
+    /* ===== 2. MARCA / LOGO ===== */
+    .brand {
+      position: relative;
+      z-index: 3;
+      margin-top: clamp(-86px, -16vw, -50px);
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .studio {
+      margin: 0 0 6px;
+      font-size: clamp(11px, 3vw, 13.5px);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff5b8 0%, #f5c45a 60%, #c98612 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .95));
+      white-space: nowrap;
+    }
+
+    .logo-box {
+      width: min(86vw, 400px);
+      aspect-ratio: 2.9 / 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .75));
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: radial-gradient(ellipse at center, rgba(245, 196, 90, .12), transparent 72%);
+    }
+
+    .logo-box.img-missing .logo-img { display: none; }
+    .logo-box.img-missing .logo-fallback { display: flex; }
+
+    .lf-crown {
+      width: clamp(38px, 10vw, 56px);
+      height: auto;
+      margin-bottom: -3px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .75));
+    }
+
+    .lf-warriors {
+      font-family: "Arial Black", Impact, Haettenschweiler, sans-serif;
+      font-size: clamp(32px, 8.8vw, 54px);
+      line-height: .94;
+      letter-spacing: .015em;
+      background: linear-gradient(180deg, #fff8c8 0%, #ffd35a 36%, #cc8a1b 68%, #7a4a07 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .65));
+      white-space: nowrap;
+    }
+
+    .lf-premium {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(15px, 4.2vw, 24px);
+      line-height: 1.05;
+      letter-spacing: .34em;
+      padding-left: .34em;
+      background: linear-gradient(180deg, #ffffff 0%, #dbe5ff 48%, #8b9bc4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .7));
+      white-space: nowrap;
+    }
+
+    /* ===== 3. FRASE ===== */
+    .tagline {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 0;
+      font-size: clamp(12.5px, 3.5vw, 17px);
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: .015em;
+      color: #f4f7ff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .9);
+      white-space: nowrap;
+    }
+
+    .tagline .line {
+      height: 1.5px;
+      flex: 1;
+      max-width: 66px;
+      background: linear-gradient(90deg, transparent, rgba(245, 196, 90, .98));
+      box-shadow: 0 0 10px rgba(245, 196, 90, .55);
+      border-radius: 999px;
+    }
+
+    .tagline .line:last-child {
+      background: linear-gradient(90deg, rgba(245, 196, 90, .98), transparent);
+    }
+
+    /* ===== 4. BOTÓN PÍLDORA DORADO GIGANTE ===== */
+    .cta-section {
+      padding: 18px 18px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(92%, 440px);
+      height: clamp(58px, 15vw, 76px);
+      border-radius: 999px;
+      text-decoration: none;
+      color: #241200;
+      font-weight: 900;
+      font-size: clamp(20px, 5.9vw, 29px);
+      letter-spacing: .055em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff5b3 0%, #ffd45b 28%, #f2a71e 64%, #b96a06 100%);
+      box-shadow:
+        0 0 0 2px rgba(255, 240, 180, .9),
+        0 0 0 5px rgba(185, 106, 6, .32),
+        0 0 28px rgba(245, 196, 90, .28),
+        0 14px 32px rgba(0, 0, 0, .6),
+        inset 0 2px 0 rgba(255, 255, 255, .62),
+        inset 0 -4px 0 rgba(90, 45, 0, .26);
+      overflow: hidden;
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 4px;
+      height: 44%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, .42), transparent);
+      transform: skewX(-20deg);
+      animation: sheen 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sheen {
+      0%, 65% { left: -60%; }
+      100% { left: 130%; }
+    }
+
+    .cta:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 2px rgba(255, 242, 188, .95),
+        0 0 0 5px rgba(185, 106, 6, .36),
+        0 0 36px rgba(245, 196, 90, .4),
+        0 18px 36px rgba(0, 0, 0, .65),
+        inset 0 2px 0 rgba(255, 255, 255, .7),
+        inset 0 -4px 0 rgba(90, 45, 0, .24);
+    }
+
+    .cta:active {
+      transform: translateY(1px) scale(.99);
+      filter: brightness(.97);
+    }
+
+    .cta:focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    /* ===== 5. FILA DE DATOS ===== */
+    .meta {
+      width: calc(100% - 32px);
+      max-width: 500px;
+      margin: 14px auto 0;
+      padding: 9px 4px;
+      display: grid;
+      grid-template-columns: 1fr 1.24fr .88fr 1.12fr;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(12, 17, 34, .96), rgba(4, 6, 14, .98));
+      border: 1px solid rgba(245, 196, 90, .28);
+      border-radius: 999px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .06),
+        0 10px 26px rgba(0, 0, 0, .45);
+    }
+
+    .meta-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      padding: 2px 2px;
+      font-size: clamp(8.8px, 2.45vw, 11.6px);
+      font-weight: 600;
+      color: #e6ecff;
+      white-space: nowrap;
+    }
+
+    .meta-item svg {
+      width: clamp(12.5px, 3.2vw, 16px);
+      height: clamp(12.5px, 3.2vw, 16px);
+      flex: 0 0 auto;
+    }
+
+    .meta-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 17px;
+      background: linear-gradient(180deg, transparent, rgba(245, 196, 90, .4), transparent);
+    }
+
+    /* ===== 6. BATALLA PANORÁMICA ===== */
+    .battle {
+      padding: 16px 16px 0;
+    }
+
+    .battle-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 6.8;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 196, 90, .88);
+      background: linear-gradient(135deg, #141f3d 0%, #0a0f1f 50%, #070a14 100%);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, .8),
+        0 14px 30px rgba(0, 0, 0, .55),
+        0 0 24px rgba(245, 196, 90, .1);
+    }
+
+    .battle-frame.img-missing {
+      background:
+        radial-gradient(circle at 28% 55%, rgba(245, 196, 90, .14), transparent 38%),
+        radial-gradient(circle at 72% 50%, rgba(147, 51, 234, .22), transparent 42%),
+        linear-gradient(135deg, #141f3d, #070a14);
+    }
+
+    .battle-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .battle-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .1),
+        inset 0 0 28px rgba(0, 0, 0, .48);
+      pointer-events: none;
+    }
+
+    /* ===== 7. TARJETAS DE PERSONAJES ===== */
+    .roster {
+      padding: 14px 16px 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(5px, 1.5vw, 9px);
+    }
+
+    .card {
+      position: relative;
+      aspect-ratio: 0.7 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 196, 90, .88);
+      background: linear-gradient(160deg, #1b2644 0%, #0a0f1d 55%, #06080f 100%);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, .55),
+        inset 0 0 14px rgba(0, 0, 0, .65);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, .65),
+        0 0 14px rgba(245, 196, 90, .28);
+    }
+
+    .card.img-missing {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(245, 196, 90, .14), transparent 48%),
+        linear-gradient(160deg, #1b2644, #080c17);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .1),
+        inset 0 -18px 18px rgba(0, 0, 0, .38);
+      pointer-events: none;
+    }
+
+    /* ===== 8. CRISTALES MORADOS INFERIORES ===== */
+    .crystals {
+      position: relative;
+      height: clamp(82px, 21vw, 122px);
+      margin-top: 8px;
+      background: linear-gradient(180deg, rgba(3, 4, 10, 0) 0%, #03040a 60%);
+      overflow: hidden;
+    }
+
+    .crystal-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 22px var(--purple-glow));
+    }
+
+    /* ===== ESCRITORIO ===== */
+    @media (min-width: 720px) {
+      body {
+        padding: 28px 0 42px;
+      }
+
+      .poster {
+        border-radius: 30px;
+        border: 1px solid rgba(245, 196, 90, .2);
+        box-shadow:
+          0 32px 95px rgba(0, 0, 0, .85),
+          0 0 0 1px rgba(255, 255, 255, .04);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta, .card { transition: none; }
+      .cta::after { animation: none; display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="poster">
+
+    <!-- 1. PORTADA -->
+    <section class="hero" aria-label="Portada de Warriors Premium">
+      <img
+        src="portada.png"
+        alt="Tres guerreros: dorado a la izquierda, negro y rojo en el centro, azul de hielo a la derecha"
+        class="hero-img"
+        onerror="this.style.display='none';this.parentElement.classList.add('img-missing')"
+      >
+      <div class="hero-fade"></div>
+    </section>
+
+    <!-- 2. MARCA / LOGO -->
+    <section class="brand">
+      <p class="studio">EL VIP Games</p>
+
+      <div class="logo-box">
+        <img
+          src="logo.png"
+          alt="Warriors Premium"
+          class="logo-img"
+          onerror="this.style.display='none';this.parentElement.classList.add('img-missing')"
+        >
+
+        <div class="logo-fallback" aria-hidden="true">
+          <svg class="lf-crown" viewBox="0 0 72 34">
+            <defs>
+              <linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff5b8"/>
+                <stop offset=".5" stop-color="#f5c45a"/>
+                <stop offset="1" stop-color="#a16207"/>
+              </linearGradient>
+            </defs>
+            <path d="M6 28 2 10l14 8L36 2l20 16 14-8-4 18H6Z" fill="url(#crownG)" stroke="#7a4b08" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M8 28h56" stroke="#fff3b0" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+            <circle cx="36" cy="15" r="3" fill="#fff5b8"/>
+          </svg>
+          <span class="lf-warriors">WARRIORS</span>
+          <span class="lf-premium">PREMIUM</span>
+        </div>
+      </div>
+
+      <!-- 3. FRASE -->
+      <p class="tagline">
+        <span class="line"></span>
+        <span>Batallas PvP 1 vs 1 en 2D</span>
+        <span class="line"></span>
+      </p>
+    </section>
+
+    <!-- 4. BOTÓN PRINCIPAL -->
+    <section class="cta-section">
+      <a id="ctaBtn" class="cta" href="jugar.html">JUGAR AHORA</a>
+    </section>
+
+    <!-- 5. FILA DE DATOS -->
+    <section class="meta" aria-label="Información del juego">
+
+      <div class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7.2 9.5h9.6v7.2a1.2 1.2 0 0 1-1.2 1.2h-.6v2.4a1.1 1.1 0 1 1-2.2 0v-2.4h-1.6v2.4a1.1 1.1 0 1 1-2.2 0v-2.4h-.6a1.2 1.2 0 0 1-1.2-1.2V9.5Z" fill="#9BE564"/>
+          <path d="M7.2 8.3a4.8 4.8 0 0 1 9.6 0H7.2Z" fill="#9BE564"/>
+          <path d="M8.6 5.2 7.6 3.6M15.4 5.2l1-1.6" stroke="#9BE564" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="9.6" cy="7.1" r=".65" fill="#0a0f1e"/>
+          <circle cx="14.4" cy="7.1" r=".65" fill="#0a0f1e"/>
+        </svg>
+        <span>Android</span>
+      </div>
+
+      <div class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5 4.8 5.4v5.4c0 4.6 3.1 8.4 7.2 10.2 4.1-1.8 7.2-5.6 7.2-10.2V5.4L12 2.5Z" fill="none" stroke="#F5C45A" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="m8.7 12.1 2.2 2.2 4.4-4.6" fill="none" stroke="#F5C45A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Sin anuncios</span>
+      </div>
+
+      <div class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="12" cy="5.6" rx="7.2" ry="3" fill="#F5C45A"/>
+          <path d="M4.8 5.6v4.2c0 1.7 3.2 3 7.2 3s7.2-1.3 7.2-3V5.6" fill="none" stroke="#F5C45A" stroke-width="1.8"/>
+          <path d="M4.8 10.8v4.2c0 1.7 3.2 3 7.2 3s7.2-1.3 7.2-3v-4.2" fill="none" stroke="#F5C45A" stroke-width="1.8"/>
+          <path d="M4.8 15.6v2.2c0 1.7 3.2 3 7.2 3s7.2-1.3 7.2-3v-2.2" fill="none" stroke="#F5C45A" stroke-width="1.8"/>
+        </svg>
+        <span id="metaPeso">13 MB</span>
+      </div>
+
+      <div class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z" fill="none" stroke="#F5C45A" stroke-width="1.8"/>
+          <path d="M19.4 13.2a7.7 7.7 0 0 0 0-2.4l2-1.5-2-3.5-2.4.9a7.9 7.9 0 0 0-2.1-1.2L14.6 3h-4l-.3 2.5a7.9 7.9 0 0 0-2.1 1.2l-2.4-.9-2 3.5 2 1.5a7.7 7.7 0 0 0 0 2.4l-2 1.5 2 3.5 2.4-.9a7.9 7.9 0 0 0 2.1 1.2l.3 2.5h4l.3-2.5a7.9 7.9 0 0 0 2.1-1.2l2.4.9 2-3.5-2-1.5Z" fill="none" stroke="#F5C45A" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span id="metaVersion">Versión 1.0</span>
+      </div>
+
+    </section>
+
+    <!-- 6. BATALLA PANORÁMICA -->
+    <section class="battle" aria-label="Batalla PvP">
+      <div class="battle-frame">
+        <img
+          src="batalla.png"
+          alt="Batalla PvP 1 contra 1 en 2D"
+          loading="lazy"
+          onerror="this.style.display='none';this.parentElement.classList.add('img-missing')"
+        >
+      </div>
+    </section>
+
+    <!-- 7. TARJETAS DE PERSONAJES -->
+    <section class="roster" aria-label="Personajes">
+      <div class="card">
+        <img src="personaje1.png" alt="Personaje 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-missing')">
+      </div>
+      <div class="card">
+        <img src="personaje2.png" alt="Personaje 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-missing')">
+      </div>
+      <div class="card">
+        <img src="personaje3.png" alt="Personaje 3" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-missing')">
+      </div>
+      <div class="card">
+        <img src="personaje4.png" alt="Personaje 4" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-missing')">
+      </div>
+      <div class="card">
+        <img src="personaje5.png" alt="Personaje 5" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-missing')">
+      </div>
+    </section>
+
+    <!-- 8. CRISTALES MORADOS -->
+    <footer class="crystals" aria-hidden="true">
+      <svg class="crystal-svg" viewBox="0 0 520 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="cryA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f3e8ff"/>
+            <stop offset="30%" stop-color="#b26bf5"/>
+            <stop offset="100%" stop-color="#2e0a52"/>
+          </linearGradient>
+          <linearGradient id="cryB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d8b4fe"/>
+            <stop offset="100%" stop-color="#6b21a8"/>
+          </linearGradient>
+          <linearGradient id="cryC" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a855f7" stop-opacity=".88"/>
+            <stop offset="100%" stop-color="#1e0538"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Silueta oscura inferior -->
+        <path d="M0 114 L34 102 L72 112 L118 98 L166 110 L212 100 L260 112 L308 100 L356 110 L402 98 L448 112 L486 102 L520 110 L520 140 L0 140 Z" fill="#04050b"/>
+
+        <!-- Cristales izquierda -->
+        <polygon points="0,140 0,58 18,30 32,68 40,140" fill="url(#cryA)" opacity=".96"/>
+        <polygon points="24,140 36,52 52,78 60,140" fill="url(#cryB)" opacity=".95"/>
+        <polygon points="50,140 60,84 74,98 80,140" fill="url(#cryC)" opacity=".9"/>
+        <polygon points="-4,140 8,82 22,102 28,140" fill="url(#cryC)" opacity=".82"/>
+        <path d="M18 34 L18 76" stroke="#faf5ff" stroke-opacity=".55" stroke-width="1"/>
+        <path d="M36 56 L40 86" stroke="#faf5ff" stroke-opacity=".38" stroke-width="1"/>
+
+        <!-- Cristales derecha -->
+        <polygon points="520,140 520,56 502,28 488,66 480,140" fill="url(#cryA)" opacity=".96"/>
+        <polygon points="496,140 484,50 468,76 460,140" fill="url(#cryB)" opacity=".95"/>
+        <polygon points="470,140 460,82 446,96 440,140" fill="url(#cryC)" opacity=".9"/>
+        <polygon points="524,140 512,80 498,100 492,140" fill="url(#cryC)" opacity=".82"/>
+        <path d="M502 32 L502 74" stroke="#faf5ff" stroke-opacity=".55" stroke-width="1"/>
+        <path d="M484 54 L480 84" stroke="#faf5ff" stroke-opacity=".38" stroke-width="1"/>
+      </svg>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =====================================================
+       VARIABLES PRINCIPALES · EDITA SOLO AQUÍ
+       ===================================================== */
+    const CONFIG = {
+      enlaceBoton: "jugar.html",
+      peso: "13 MB",
+      version: "1.0"
+    };
+
+    const cta = document.getElementById("ctaBtn");
+    if (cta) cta.setAttribute("href", CONFIG.enlaceBoton);
+
+    const pesoEl = document.getElementById("metaPeso");
+    if (pesoEl) pesoEl.textContent = CONFIG.peso;
+
+    const versionEl = document.getElementById("metaVersion");
+    if (versionEl) versionEl.textContent = "Versión " + CONFIG.version;
+  </script>
+</body>
+</html>
